@@ -43,7 +43,7 @@
         
 My email address is eknisbac@oberlin.edu.
 
-〝Doikayt〞is a Yiddish word that means here-ness and represents fighting for social justice locally to create international ripples (it's also an antonym for Antizionism!) Please use what you learn on this source to get involved in the above. Also, do horizontal reading! Like all media, a lot of this shit won't be fully accurate and can often be better understood in the context of sources with more varied viewpoints <3`)">About/Privacy</button>
+〝Doikayt〞is a Yiddish word that means here-ness and represents fighting for social justice locally to create international ripples (it's also synonymous with Anti-zionism!) Please use what you learn on this source to get involved in the above. Also, do horizontal reading! Like all media, a lot of this shit won't be fully accurate and can often be better understood in the context of sources with more varied viewpoints <3`)">About/Privacy</button>
         <main>
             <section> 
               <div id="search-content" class="flex justify-center direction-row wrap gap-l">
@@ -166,7 +166,7 @@ My email address is eknisbac@oberlin.edu.
         <script>
             var pageN = 1;
             const itemsInPage = 40;
-            var newsItemsFlat;
+            // var newsItemsFlat;
             //no globals
             function contains(corpus, query) {
                 let contains = false;
@@ -230,7 +230,7 @@ My email address is eknisbac@oberlin.edu.
                 if (contains(location.href, ['vercel', 'localhost'])) {
                     url = location.href + 'api'
                 } else {
-                    url = update ? 'https://doikayt.vercel.app/api' : 'https://d-news.neocities.org/cache.json';
+                    url = update ? 'https://doikayt.vercel.app/api' : 'https://emmaj.neocities.org/cache.json';
                 }
                 const jsonReq = await fetch(url, {
                     method: 'GET',
@@ -238,12 +238,14 @@ My email address is eknisbac@oberlin.edu.
                 const jsonT = (await jsonReq.text())//.replace('}}gin":"International"}}', '}}');
                 sourcesObj = JSON.parse(jsonT);
                 document.getElementById('disclosed-sources').innerHTML = sourcesToHtml(sourcesObj);
-                var newsItems = [];
+                // var newsItems = [];
+                newsItems = [];
                 for (source in sourcesObj) {
                     const sourceObj = sourcesObj[source];
                     newsItems.push(sourceObj.items);
                 }
-                var newsItemsFlat = newsItems.flat(2);
+                // var newsItemsFlat = newsItems.flat(2);
+                newsItemsFlat = newsItems.flat(2);
                 return {newsItems, newsItemsFlat};
             }
             
@@ -599,8 +601,8 @@ My email address is eknisbac@oberlin.edu.
 
             
             //relies on global newsItemsFlat, sourcesObj, sources
-            async function initNews(sourcesDict) {
-                var {newsItems, newsItemsFlat} = sourcesDict;
+            async function initNews(/*sourcesDict*/) {
+                // var {newsItems, newsItemsFlat} = sourcesDict;
                 const sources = getSelectedSources();
                 var newsItems = dumpNews(searchbar.value, filterSources(newsItemsFlat, sourcesObj, sources));
                 styleNews(newsItems);
@@ -620,7 +622,8 @@ My email address is eknisbac@oberlin.edu.
             // }
             
             (async () => {
-                var {sourcesObj, newsItems, newsItemsFlat} = await updateNews(false);
+                // {sourcesObj, newsItems, newsItemsFlat} = await updateNews(false);
+                await updateNews(false);
                 initNews({sourcesObj, newsItems, newsItemsFlat});
                 var superSelectAll = document.getElementById('super-select-all');
                 superSelectAll.click();

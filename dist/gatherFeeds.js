@@ -90,7 +90,7 @@ function cleanDescription(description) {
     //remove annoying tag: "The post [x] first appeared on [y]"
     description = description.split('The post')[0];
     //remove html elements and new lines
-    description = description.replace(/(<[\s\S]*?>)+/g, '').replace(/\n/g, '').replace(/"/g, "''").replaceAll('/', '').replaceAll('  ', ' ').replaceAll('[...]', '');
+    description = description.replace(/(<[\s\S]*?>)+/g, '').replace(/\n/g, '').replaceAll('"', "'").replaceAll('/', '').replaceAll('  ', ' ').replaceAll('[...]', '');
     return description;
 }
 function cleanSourcesObj(sourcesObj) {
@@ -102,7 +102,8 @@ function cleanSourcesObj(sourcesObj) {
             const items = sourceObj.feedObj.feed.items;
             for (let i = 0; i < items.length; i++) {
                 let item = items[i];
-                const { title, imgUrl } = item;
+                var { title, imgUrl } = item;
+                title = title.replaceAll('"', '"');
                 var pubDate = item?.pubDate || item?.published;
                 // pubDate = (new Date(pubDate)).toTimeString()
                 if (pubDate && source != 'greenleft') {
