@@ -9,7 +9,7 @@
 //custom rss scraper, mayhaps?
 
 import express from 'express';
-import path, { dirname } from 'path';
+import path from 'path';
 import { fileURLToPath } from 'url';
 import { readFile } from 'fs/promises';
 
