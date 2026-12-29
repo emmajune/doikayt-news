@@ -1,11 +1,11 @@
 import {parseFeed} from 'feedsmith'
-import * as sourcesObj_ from '../components/sources.json' with {type: 'json'}
-
-var sourcesObj:any = {...sourcesObj_};
 
 type SourceObj = {origin: string, url: string, rss?: string, feedObj?: any, items?: any, noimg?: true};
 type SourcesObj = {[key: string]: SourceObj};
 
+
+
+// sourcesObj = {commondreams: sourcesObj.commondreams}
 
 async function fetchRawFeeds(sourcesObj: SourcesObj) {
     // const rawFeeds = []
@@ -177,6 +177,84 @@ function cleanSourcesObj(sourcesObj: SourcesObj) {
 }
 
 export async function gatherFeeds() {
+    var sourcesObj: SourcesObj = {
+    // the_nation: {url: 'https://thenation.com/feed/?post_type=article', origin: 'US'},
+    // npr: {url: 'https://feeds.npr.org/1014/rss.xml', origin: 'US'},
+    // the_guardian: {url: 'https://www.theguardian.com/world/rss', origin: 'Britain'}, // ughh, it keepts being racist
+    the_electronic_intifada: {url: 'https://electronicintifada.net/rss.xml', origin:'Palestine'},
+    drop_site_news: {url: 'https://www.dropsitenews.com/feed', origin: 'US'},
+    // takes like 10s on my laptop :0 -- in_these_times: {url: 'https://inthesetimes.com/rss', origin: 'US'},
+    dissent_magazine: {url: 'https://dissentmagazine.org/feed/', origin: 'US'},
+    mother_jones: {url: 'https://www.motherjones.com/feed', origin: 'US'},
+    // al_jazeera: {url: 'https://www.aljazeera.com/xml/rss/all.xml', origin: 'International'},
+    human_rights_watch: {url: 'https://www.hrw.org/rss/news', origin: 'International'},
+    haitian_times: {url: 'https://haitiantimes.com/feed/', origin: 'Haiti'},//clarify that it's Haiti & US
+    // haitilibre: {url: 'https://www.haitilibre.com/rss-flash-en.php', origin: 'Haiti'},
+    truthout: {url: 'https://truthout.org/latest/feed/', origin: 'US'},
+    democracy_now: {url: 'https://www.democracynow.org/democracynow.rss', origin: 'US'},
+    the_intercept: {url: 'https://theintercept.com/feed/', origin: 'US'},
+    // p972_mag: {url: 'http://www.972mag.com/rss', origin: ['Israel', 'Palestine']},
+    jacobin: {url: 'http://jacobin.com/rss', origin: 'International'},
+    propublica: {url: 'https://www.propublica.org/rss', origin: 'US'},
+    dabanga: {url: 'https://www.dabangasudan.org/rss', origin: 'Sudan'},
+    jewish_currents: {'url': 'https://jewishcurrents.org/feed', origin: 'US'},
+    crimethinc: {'url': 'https://crimethinc.com/rss', 'origin': 'US'},
+    newlinesmag: {'url': 'https://newlinesmag.com/feed', origin: 'US'},
+    novara: {'url': 'https://novaramedia.com/rss/', origin: 'Britain'},
+    derspekter: {'url': 'https://www.derspekter.org/rss', origin: 'International'},
+    burningspear: {'url': 'https://theburningspear.com/rss/', origin: 'US'},
+    blackagendareport: {'url': 'https://www.blackagendareport.com/feeds-story', origin: 'US'},
+    bulatlat: {'url': 'https://www.bulatlat.com/rss', origin: 'Philipines'},
+    // feminisminindia: {'url': 'https://feminisminindia.com/rss', origin: 'India', noimg: true}, // weird image loading
+    lausancollective: {url: 'https://lausancollective.com/rss', origin: 'China'},
+    junputh: {url: 'https://english.junputh.com/rss', origin: 'India'},
+    himalmag: {url: 'https://www.himalmag.com/rss', origin: 'International'},
+    hcn: {url: 'https://www.hcn.org/rss', origin: 'US'},
+    amnesty: {url: 'https://www.amnesty.org/en/rss', origin: 'International'},
+    _404media: {url: 'https://www.404media.co/rss', origin: 'US'},
+    commondreams: {url: 'https://www.commondreams.org/feeds/news.rss', origin: 'US'},
+    leftycartoons: {url: 'https://leftycartoons.com/rss', origin: 'US'},
+    unicornriot: {url: "https://www.unicornriot.ninja/rss", origin: "US"},
+    leftvoice: {url: 'https://www.leftvoice.org/rss', origin: 'International'},
+    africaisacountry: {'url': 'https://africasacountry.com/feed', origin: 'International'},
+    icij: {'url': 'https://www.icij.org/rss', origin: 'International'},
+    uyghurnews: {'url': 'https://uyghurnews.org/rss', origin: 'East Turkistan'},
+    uyghurtimes: {'url': 'https://uyghurtimes.com/rss', origin: 'East Turkistan', noimg: true},
+    uyghurcongress: {'url': 'https://www.uyghurcongress.org/en/news/rss', origin: 'East Turkistan'},
+    rohingyakhobor: {'url': 'https://rohingyakhobor.com/rss', origin: 'Arakan'},
+    rohingyavision: {url: 'https://rohingyavision.com/rss', origin: 'Arakan'},
+    global_arakan_network: {url: 'https://www.globalarakannetwork.com/blog-feed.xml', origin: 'Arakan', noimg: true},
+    // hyperallergic: {'url': 'https://hyperallergic.com/rss', 'origin': 'US'},
+    // aljazeera: {url: 'http://aljazeera.com/rss', origin: 'International'},
+    cpj: {url: 'https://cpj.org/rss', origin: 'International'},
+    freedom: {url: 'http://freedomnews.org.uk/rss', origin: 'Britain'},
+    commons: {url: 'https://commons.com.ua/en/rss', origin: 'Ukraine'},
+    anticapitalistresistance: {url: 'https://anticapitalistresistance.org/rss', origin: 'Britain'},
+    indiginews: {url: 'https://indiginews.com/rss', origin: 'Canada'},
+    'greenleft': {url: 'https://www.greenleft.org.au/feed', origin: 'Australia'},
+    'firstnationsnews': {url: 'https://firstnationsnews.com.au/rss', origin: 'Australia'},
+    mondoweiss: {url: 'https://mondoweiss.net/rss', origin: 'US'},
+    tibetanreview: {url: 'https://www.tibetanreview.net/rss', origin: 'Tibet'},
+    'fridaytimes-culture': {url: 'https://www.thefridaytimes.com/rss/culture', origin: 'Pakistan', noimg: true},
+    'fridaytimes-analysis': {url: 'https://www.thefridaytimes.com/rss/analysis', origin: 'Pakistan', noimg: true},
+    'fridaytimes-citizensvoice': {url: 'https://www.thefridaytimes.com/rss/citizens-voice', origin: 'Pakistan', noimg: true},
+    'fridaytimes-climatecrisis': {url: 'https://www.thefridaytimes.com/rss/climate-crisis', origin: 'Pakistan', noimg: true},
+    theprogressive: {url: 'https://progressive.org/api/rss/content.rss', origin: 'US'},
+    leftviews: {url: 'https://www.leftviews.in/feeds', origin: 'India'},
+    jcp: {url: 'https://www.jcp.or.jp/english/rss', origin: 'Japan'},
+    anarchistlibrary: {url: 'https://theanarchistlibrary.org/feed', origin: 'US'},
+    indoleft: {url: 'https://www.indoleft.org/rss/indoleft-news-feed.xml', origin: 'Indonesia'},
+    havanatimes: {url: 'https://havanatimes.org/rss', origin: 'Cuba'},
+    ict: {url: 'https://ictnews.org/rss', origin: 'US'},
+    palestinechronicle: {url: 'https://www.palestinechronicle.com/rss', origin: 'Palestine'},
+    borderchronicle: {url: "https://www.theborderchronicle.com/rss", origin: 'US'},
+    proteanmag: {url: "https://proteanmag.com/rss", origin: "US"},
+    underscorenews: {url: "https://www.underscore.news/rss", origin: "Pacific NW"},
+    anarchistfederation: {url: "https://www.anarchistfederation.net/rss", origin: "International"}
+    // elfaro: {url: "https://beta.elfaro.net/en/rss.xml", origin: "International"}
+    // convergencemag: {url: 'https://convergencemag.com/rss', origin: 'US'}
+}  
+    // sourcesObj = {'greenleft': {url: 'https://www.greenleft.org.au/feed', origin: 'Australia'}}
     var t1 = performance.now();
     await fetchRawFeeds(sourcesObj);
     var t2 = performance.now();
